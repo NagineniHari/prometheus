@@ -1,0 +1,12 @@
+groups:
+- name: HighDiskUsage
+  rules:
+  - alert: HighDiskUsage
+    expr: (1 - (node_filesystem_avail_bytes{fstype!="tmpfs",fstype!="overlay"} 
+           / node_filesystem_size_bytes{fstype!="tmpfs",fstype!="overlay"})) * 100 > 20
+    for: 1m
+    labels:
+      severity: Critical
+    annotations:
+      summary: "High Disk usage on {{ $labels.instance }}"
+      description: "Disk usage is above 20% for more than 1 minute on mount {{ $labels.mountpoint }}."

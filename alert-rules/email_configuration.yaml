@@ -1,0 +1,20 @@
+global:
+  smtp_smarthost: 'smtp.gmail.com:587'
+  smtp_from: 'naginenihariaws@gmail.com'
+  smtp_auth_username: 'naginenihariaws@gmail.com'
+  # Use an App Password here, not your regular password
+  smtp_auth_password: iihjcknriygkbcqj 
+  smtp_auth_identity: 'naginenihariaws@gmail.com'
+  smtp_require_tls: true
+  resolve_timeout: 5m
+
+route:
+  receiver: 'gmail-alerts'
+
+receivers:
+- name: 'gmail-alerts'
+  email_configs:
+  - to: 'naginenihari@gmail.com'
+    send_resolved: true
+    headers :
+        Subject: '[{{ .Status | toUpper }}] {{ .CommonLabels.alertname }} ({{ .CommonLabels.severity }})'
